@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profiles — Women in Indian Science</title>
+  <meta name="description" content="Complete monograph portrait grid and searchable archival ledger of pioneering Indian women scientists. Credited equally to CMR School, Kundapally and Powered by Oroindia.com." />
+  <meta property="og:title" content="Profiles — Women in Indian Science" />
+  <meta property="og:description" content="Complete monograph portrait grid and searchable archival ledger of pioneering Indian women scientists." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-page="profiles">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-mark" href="index.html">Women in Indian Science</a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="index.html">Home</a>
+        <a href="profiles.html" aria-current="page">Profiles</a>
+        <a href="timeline.html">Timeline</a>
+        <a href="about.html">About</a>
+      </nav>
+
+      <div class="header-action">
+        <a class="btn btn-primary" href="timeline.html">View Timeline</a>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="mobile-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-panel"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="17" x2="21" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-nav-panel" id="mobile-nav-panel">
+    <nav aria-label="Mobile navigation">
+      <a href="index.html">Home</a>
+      <a href="profiles.html" aria-current="page">Profiles</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="about.html">About</a>
+    </nav>
+  </div>
+
+  <main id="main-content">
+    <section class="page-head">
+      <div class="container page-head-grid">
+        <div>
+          <div class="kicker">Complete Archive · Plates 01–10</div>
+          <h1 class="page-title">Monograph Portrait Grid</h1>
+        </div>
+        <p class="page-deck">
+          Browse ten pioneering scientists by discipline, keyword, or chronology. Toggle between the
+          illustrated portrait grid and a compact ledger index, and open any plate for its full
+          biography drawer and classroom bookmark toggle.
+        </p>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="controls-bar" aria-label="Filter and sort profiles">
+        <div class="filter-tabs" id="discipline-tabs" role="group" aria-label="Filter by discipline"></div>
+
+        <div class="controls-row">
+          <div class="search-field">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.65" y1="16.65" x2="21" y2="21" />
+            </svg>
+            <label for="profile-search" class="sr-only">Search scientists</label>
+            <input
+              type="search"
+              id="profile-search"
+              placeholder="Search name, discovery, city, or institution"
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="controls-right">
+            <button type="button" class="filter-tab" id="saved-only-btn" aria-pressed="false">
+              Saved (<span id="saved-count-badge" class="tabular">0</span>)
+            </button>
+
+            <label for="profile-sort" class="sr-only">Sort profiles</label>
+            <select id="profile-sort" class="sort-select">
+              <option value="plate">Sort: Monograph Order</option>
+              <option value="year-asc">Sort: Birth Year (Earliest)</option>
+              <option value="year-desc">Sort: Birth Year (Latest)</option>
+              <option value="name">Sort: Name (A–Z)</option>
+            </select>
+
+            <div class="view-switch" role="group" aria-label="Display layout">
+              <button type="button" class="view-btn" id="view-grid-btn" aria-pressed="true">Grid</button>
+              <button type="button" class="view-btn" id="view-ledger-btn" aria-pressed="false">Index</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="results-summary">
+        <span id="results-count" class="tabular">Showing 10 of 10 monograph plates</span>
+        <span class="mono-meta">Click any plate to open biography drawer · Use ← / → keys inside drawer</span>
+      </div>
+
+      <div class="profiles-collection">
+        <div class="monograph-grid" id="profiles-grid"></div>
+
+        <div class="ledger-wrap" id="profiles-ledger" hidden>
+          <table class="ledger-table">
+            <thead>
+              <tr>
+                <th scope="col">Plate</th>
+                <th scope="col">Scientist</th>
+                <th scope="col">Discipline</th>
+                <th scope="col">Primary Institution</th>
+                <th scope="col">Location</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="profiles-ledger-body"></tbody>
+          </table>
+        </div>
+
+        <div class="empty-state" id="profiles-empty" hidden>
+          <h3>No matching monograph plates</h3>
+          <p>
+            No scientist records matched your active filters or search query. Clear your filters to
+            browse the full archival collection.
+          </p>
+          <button type="button" class="btn btn-outline" id="reset-filters-btn">Reset Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-credits-grid" aria-label="Equal project credits">
+        <div class="footer-credit-box">
+          <span class="footer-credit-label">Academic Patron &amp; Co-Creator</span>
+          <span class="footer-credit-title">CMR School, Kundapally</span>
+          <span class="footer-credit-sub">Educational curation, student reading initiative &amp; archival stewardship</span>
+        </div>
+        <div class="footer-credit-box">
+          <span class="footer-credit-label">Digital Edition &amp; Co-Creator</span>
+          <span class="footer-credit-title">Powered by Oroindia.com</span>
+          <span class="footer-credit-sub">Platform craftsmanship, monograph architecture &amp; public accessibility</span>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Women in Indian Science · Archival Monograph Edition</span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="index.html">Home</a>
+          <a href="profiles.html">Profiles</a>
+          <a href="timeline.html">Timeline</a>
+          <a href="about.html">About &amp; Credits</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "women-in-indian-science",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "start": "python3 -m http.server 3000 --bind 0.0.0.0",
+    "build": "echo 'Static site ready — no build step required'",
+    "lint": "node --check script.js"
+  }
+}
